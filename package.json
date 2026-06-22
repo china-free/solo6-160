@@ -1,0 +1,49 @@
+{
+  "name": "ghost-detector",
+  "version": "1.0.0",
+  "description": "Detect unused dependencies with static AST analysis and dynamic runtime tracing",
+  "bin": {
+    "ghost-detector": "./dist/cli.js"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "scripts": {
+    "build": "tsc && copyfiles -f src/tracers/*.js src/tracers/*.py dist/tracers/",
+    "dev": "tsc --watch",
+    "test": "jest",
+    "test:watch": "jest --watch",
+    "lint": "eslint \"src/**/*.ts\"",
+    "start": "node ./dist/cli.js"
+  },
+  "keywords": [
+    "dependency",
+    "unused",
+    "dead-code",
+    "ast",
+    "analysis",
+    "cli"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "chalk": "^4.1.2",
+    "commander": "^11.1.0",
+    "glob": "^10.3.10",
+    "ora": "^5.4.1"
+  },
+  "devDependencies": {
+    "@types/glob": "^8.1.0",
+    "@types/jest": "^29.5.10",
+    "@types/node": "^20.19.43",
+    "@typescript-eslint/eslint-plugin": "^6.13.1",
+    "@typescript-eslint/parser": "^6.13.1",
+    "copyfiles": "^2.4.1",
+    "eslint": "^8.54.0",
+    "jest": "^29.7.0",
+    "ts-jest": "^29.1.1",
+    "typescript": "^5.9.3"
+  },
+  "engines": {
+    "node": ">=16.0.0"
+  }
+}
